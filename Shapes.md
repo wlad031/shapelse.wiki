@@ -1,8 +1,6 @@
-# Full `Shape` class diagram
+![shape](/images/shape-adt.png)
 
-![shape](/images/shape-adt.png?raw=true)
-
-# Primitive shapes
+## Primitive shapes
 
 | Type |
 |------|
@@ -16,7 +14,7 @@
 | `FloatShape` |
 | `DoubleShape` |
 
-# Composite shapes
+## Composite shapes
 
 | Type |
 |------|
