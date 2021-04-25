@@ -9,28 +9,30 @@ interface Shape<M> {
 
 show Shape circle
 
-package "Complex" <<Rectangle>> {
+package "Composite" <<Rectangle>> {
+
+    interface CompositeShape {
+    }
+
+    Shape <|-up- CompositeShape
 
     class ProductShape<M> {
-        ListMap<Symbol, Shape<M>> childs
+        List<Shape<M>> childs
     }
 
     class CoproductShape<M> {
-        Map<Symbol, Shape<M>> childs
-    }
-
-    class OptionShape<M> {
-        Shape<M> shape
+        List<Shape<M>> childs
     }
 
     class ListShape<M> {
-        Shape<M> shape
+        List<Shape<M>> childs
     }
 
-    Shape <|-- OptionShape
-    Shape <|-- ListShape
-    Shape <|-- ProductShape
-    Shape <|-- CoproductShape
+    CompositeShape <|-- ListShape
+    CompositeShape <|-- ProductShape
+    CompositeShape <|-- CoproductShape
+
+    show CompositeShape circle
 }
 
 package "Primitives" <<Rectangle>> {
@@ -43,6 +45,7 @@ package "Primitives" <<Rectangle>> {
     PrimitiveShape <|-up- BooleanShape
     PrimitiveShape <|-up- CharShape
     PrimitiveShape <|-up- StringShape
+    PrimitiveShape <|-up- ByteShape
     PrimitiveShape <|-up- ShortShape
     PrimitiveShape <|-- IntShape
     PrimitiveShape <|-- LongShape
